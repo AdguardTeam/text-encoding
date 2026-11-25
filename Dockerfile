@@ -2,7 +2,7 @@
 # Dependencies are cached until package.json/pnpm-lock.yaml change
 # Each stage can be built independently via --target
 
-FROM adguard/node-ssh:22.14--0 AS base
+FROM adguard/node-ssh:22.23--0 AS base
 SHELL ["/bin/bash", "-lc"]
 
 RUN npm install -g pnpm@10.7.1
