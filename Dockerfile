@@ -53,7 +53,7 @@ COPY --from=build /out/artifacts/ /
 # ============================================================================
 # Test base image (uses puppeteer-runner for Chrome system libraries)
 # ============================================================================
-FROM adguard/puppeteer-runner:22.14--24.5--0 AS test-base
+FROM adguard/puppeteer-runner:22.23.5--24.35.0--0 AS test-base
 SHELL ["/bin/bash", "-lc"]
 
 RUN npm install -g pnpm@10.7.1
