@@ -29,7 +29,7 @@
 | Tool | Minimum Version | How to Check |
 |---|---|---|
 | **Node.js** | 22.23.5 | `node --version` |
-| **pnpm** | 10.x | `pnpm --version` |
+| **pnpm** | 12.26.0 | `pnpm --version` |
 <!-- markdownlint-enable MD013 -->
 
 This project uses **pnpm** as its package manager. If you need to
@@ -165,6 +165,7 @@ The artifact `text-encoding.tgz` will be in the `artifacts/` directory.
 ├── examples.html                 # HTML usage examples
 ├── examples-no-indexes.html      # HTML examples without encoding indexes
 ├── package.json
+├── pnpm-workspace.yaml           # Workspace settings and dependency builds
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/

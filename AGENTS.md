@@ -39,7 +39,7 @@ repository `AdguardTeam/text-encoding`.
 |---|---|
 | **Language / Version** | JavaScript (ES5-compatible, no transpilation) |
 | **Runtime** | Browser (primary); Node.js for tests |
-| **Package Manager** | pnpm 10.x |
+| **Package Manager** | pnpm 12.x (12.26.0) |
 | **Build** | None (source files are published directly) |
 | **Test** | Puppeteer (browser-based, via `tools/run-tests.js`) |
 | **Linter** | N/A (no configured linter) |
@@ -67,6 +67,7 @@ repository `AdguardTeam/text-encoding`.
 │   └── run-tests.js              # Test runner
 ├── util/                         # Utility scripts
 ├── package.json                  # Package manifest and scripts
+├── pnpm-workspace.yaml           # Workspace settings and dependency builds
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/
