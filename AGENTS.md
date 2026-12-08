@@ -70,10 +70,11 @@ repository `AdguardTeam/text-encoding`.
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                # CI build and test on PRs
-│       ├── mirror.yml            # Mirror to public repo on push to master
-│       ├── prepare-release.yml   # Release PR creation
-│       └── publish-release.yml   # Auto-tag + release pipeline
+│       ├── ci.yml                    # CI build and test on PRs
+│       ├── cleanup-merged-branch.yml # Delete merged PR head branches (keep-list)
+│       ├── mirror.yml                # Mirror to public repo on push to master
+│       ├── prepare-release.yml       # Release PR creation
+│       └── publish-release.yml       # Auto-tag + release pipeline
 ├── README.md                     # Library documentation and usage examples
 ├── CHANGELOG.md                  # Release history
 ├── DEVELOPMENT.md                # Local development setup guide

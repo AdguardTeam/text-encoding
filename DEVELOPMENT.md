@@ -168,10 +168,11 @@ The artifact `text-encoding.tgz` will be in the `artifacts/` directory.
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                # CI build and test on PRs
-│       ├── mirror.yml            # Mirror to public repo on push to master
-│       ├── prepare-release.yml   # Release PR creation
-│       └── publish-release.yml   # Auto-tag + release pipeline
+│       ├── ci.yml                    # CI build and test on PRs
+│       ├── cleanup-merged-branch.yml # Delete merged PR head branches (keep-list)
+│       ├── mirror.yml                # Mirror to public repo on push to master
+│       ├── prepare-release.yml       # Release PR creation
+│       └── publish-release.yml       # Auto-tag + release pipeline
 ├── README.md                     # User-facing documentation
 ├── CHANGELOG.md                  # Release history
 ├── DEVELOPMENT.md                # This file
