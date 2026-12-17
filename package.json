@@ -43,10 +43,8 @@
     "homepage": "https://github.com/AdguardTeam/text-encoding#readme",
     "license": "(Unlicense OR Apache-2.0)",
     "engines": {
-        "node": ">=22.23.5"
-    },
-    "pnpm": {
-        "neverBuiltDependencies": []
+        "node": ">=22.23.5",
+        "pnpm": ">=12.26.0 <13"
     },
     "devDependencies": {
         "puppeteer": "^24.5.0"

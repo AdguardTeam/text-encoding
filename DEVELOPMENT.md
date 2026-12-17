@@ -26,17 +26,17 @@
 ### Required Tools
 
 <!-- markdownlint-disable MD013 -->
-| Tool | Minimum Version | How to Check |
+| Tool | Supported Version | How to Check |
 |---|---|---|
-| **Node.js** | 22.23.5 | `node --version` |
-| **pnpm** | 10.x | `pnpm --version` |
+| **Node.js** | `>=22.23.5` | `node --version` |
+| **pnpm** | `>=12.26.0 <13` | `pnpm --version` |
 <!-- markdownlint-enable MD013 -->
 
 This project uses **pnpm** as its package manager. If you need to
 install it:
 
 ```bash
-npm install -g pnpm
+npm install -g pnpm@12.26.0
 ```
 
 ### Recommended Tools
@@ -127,7 +127,7 @@ themselves (`index.js`, `index.d.ts`, `lib/encoding.js`,
 `lib/encoding-indexes.js`). There is no bundler or compilation step.
 
 The CI build target packages these files into `text-encoding.tgz` via
-`npm pack` inside the Docker container.
+`pnpm pack` inside the Docker container.
 
 ## Common Tasks
 
@@ -140,13 +140,26 @@ locally:
 DOCKER_BUILDKIT=1 docker build --progress plain --target test-output .
 ```
 
-To produce the release artifact:
+`package.json` intentionally has no `version` field, and `pnpm pack`
+requires a version. For a local build only, set a temporary version:
+
+```bash
+npm pkg set version=0.0.0-dev
+```
+
+Do not commit the temporary version. To produce the release artifact:
 
 ```bash
 DOCKER_BUILDKIT=1 docker build --progress plain --target build-output --output ./artifacts .
 ```
 
 The artifact `text-encoding.tgz` will be in the `artifacts/` directory.
+
+Remove the temporary version after the build, even if the build fails:
+
+```bash
+npm pkg delete version
+```
 
 ## Project Structure
 
@@ -165,6 +178,7 @@ The artifact `text-encoding.tgz` will be in the `artifacts/` directory.
 ├── examples.html                 # HTML usage examples
 ├── examples-no-indexes.html      # HTML examples without encoding indexes
 ├── package.json
+├── pnpm-workspace.yaml           # Workspace settings and dependency builds
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/

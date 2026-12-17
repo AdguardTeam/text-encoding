@@ -1,25 +1,26 @@
 # Multi-stage Dockerfile for text-encoding CI optimization
-# Dependencies are cached until package.json/pnpm-lock.yaml change
+# Dependencies are cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml
+# change
 # Each stage can be built independently via --target
 
-FROM adguard/node-ssh:22.23--0 AS base
+FROM adguard/node-ssh:22.23--1 AS base
 SHELL ["/bin/bash", "-lc"]
 
-RUN npm install -g pnpm@10.7.1
+RUN npm install -g pnpm@12.26.0
 
 WORKDIR /text-encoding
 
-# Use the npm_config_ prefix to set pnpm store-dir; this is the correct env var
-# that pnpm reads — ENV PNPM_STORE is ignored by pnpm.
-ENV npm_config_store_dir=/pnpm-store
+# Use the pnpm_config_ prefix to set pnpm store-dir. pnpm 11 and later ignore
+# the npm_config_ prefix.
+ENV pnpm_config_store_dir=/pnpm-store
 
 # ============================================================================
 # Stage: deps
-# Cached until package.json/pnpm-lock.yaml changes
+# Cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml changes
 # ============================================================================
 FROM base AS deps
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 RUN --mount=type=cache,target=/pnpm-store,id=text-encoding-pnpm \
     pnpm install --frozen-lockfile
@@ -56,12 +57,12 @@ COPY --from=build /out/artifacts/ /
 FROM adguard/puppeteer-runner:22.23.5--24.35.0--0 AS test-base
 SHELL ["/bin/bash", "-lc"]
 
-RUN npm install -g pnpm@10.7.1
+RUN npm install -g pnpm@12.26.0
 
 WORKDIR /text-encoding
 
 # Separate pnpm store for test-base so it does not conflict with the build base
-ENV npm_config_store_dir=/pnpm-store-test
+ENV pnpm_config_store_dir=/pnpm-store-test
 
 # ============================================================================
 # Stage: test-deps
@@ -73,7 +74,7 @@ ENV npm_config_store_dir=/pnpm-store-test
 # ============================================================================
 FROM test-base AS test-deps
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # No --ignore-scripts: puppeteer postinstall must run to download Chrome.
 # We also run `npx puppeteer browsers install chrome` explicitly to ensure the

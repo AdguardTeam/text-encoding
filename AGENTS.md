@@ -39,7 +39,7 @@ repository `AdguardTeam/text-encoding`.
 |---|---|
 | **Language / Version** | JavaScript (ES5-compatible, no transpilation) |
 | **Runtime** | Browser (primary); Node.js for tests |
-| **Package Manager** | pnpm 10.x |
+| **Package Manager** | pnpm 12.x (12.26.0) |
 | **Build** | None (source files are published directly) |
 | **Test** | Puppeteer (browser-based, via `tools/run-tests.js`) |
 | **Linter** | N/A (no configured linter) |
@@ -67,6 +67,7 @@ repository `AdguardTeam/text-encoding`.
 │   └── run-tests.js              # Test runner
 ├── util/                         # Utility scripts
 ├── package.json                  # Package manifest and scripts
+├── pnpm-workspace.yaml           # Workspace settings and dependency builds
 ├── Dockerfile                    # Multi-stage CI build pipeline
 ├── .github/
 │   └── workflows/
@@ -84,12 +85,14 @@ repository `AdguardTeam/text-encoding`.
 ## Build And Test Commands
 
 | Command | Description |
-|---|---|
+| --- | --- |
 | `pnpm test` | Run the Puppeteer-based browser test suite |
-| `pnpm pack` | Package the library into a tarball (for local testing) |
+| `pnpm pack --out ./artifacts/text-encoding.tgz` | Create the package tarball |
 
 There is no separate build, lint, or type-check command — the source
-files are published as-is.
+files are published as-is. `pnpm pack` requires a temporary local
+version. For the local build steps, see
+[DEVELOPMENT.md](./DEVELOPMENT.md#running-the-full-ci-pipeline-locally).
 
 ## Contribution Instructions
 
@@ -112,8 +115,10 @@ files are published as-is.
   `publish-release.yml` stay in sync. The version is derived from git
   tags (not `package.json`).
 
-- Never change `package.json` version manually — it is not stored in
-  source and is injected during CI from the git tag.
+- Never change `package.json` version manually in source — it is not
+  stored in source and is injected during CI from the git tag. The only
+  exception is a temporary local value for a local build artifact.
+  Remove it after the build and never commit it.
 
 - After completing the task you MUST verify that the code you have
   written follows the Code Guidelines in this file.
@@ -180,6 +185,8 @@ Design for a polyfill library:
 - The library has no runtime configuration files or environment
   variables.
 - Build configuration lives in the `Dockerfile` (CI pipeline).
+- Dependency build-script approval lives in `pnpm-workspace.yaml`
+  (`allowBuilds`).
 - When changing the project structure, update `AGENTS.md` (Project
   Structure and Build And Test Commands sections), `README.md` (if
   public API changes), and `DEVELOPMENT.md` (if local setup changes).
@@ -209,7 +216,9 @@ Design for a polyfill library:
   via `npm pkg set version=X` before building, so the published npm
   package has the correct version.
 - **No manual version bumps**: Never change `package.json` version by
-  hand. Use the **Prepare release** workflow to start a release.
+  hand. Use the **Prepare release** workflow to start a release. For a
+  local build artifact, a temporary local version is allowed only when
+  you remove it after the build and do not commit it.
 - **Changelog format**: `CHANGELOG.md` follows
   [Keep a Changelog](https://keepachangelog.com/) with version headings
   in bracket format (`## [X.Y.Z] - YYYY-MM-DD`).
